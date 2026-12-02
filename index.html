@@ -1,0 +1,1465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India × Finland | A Little Connection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #F7F3ED;
+            color: #3D4545;
+            min-height: 100vh;
+            padding: 30px 16px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .heart {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: normal;
+            color: #455B63;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8B8981;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .clocks {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .clock-card {
+            background: #FFFFFF;
+            padding: 35px 15px;
+            border-radius: 18px;
+            border: 1px solid #E9E2D8;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .flag {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: normal;
+            color: #455B63;
+            margin-bottom: 18px;
+        }
+
+        .time {
+            font-family: Arial, sans-serif;
+            font-size: 34px;
+            font-weight: 500;
+            color: #526D75;
+            margin-bottom: 12px;
+        }
+
+        .date {
+            font-family: Arial, sans-serif;
+            color: #96948D;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #A09A90;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 550px) {
+            .clocks {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .time {
+                font-size: 30px;
+            }
+        }
+
+/* Currency Converter */
+
+.currency-card {
+    background: #FFFFFF;
+    border: 1px solid #E9E2D8;
+    border-radius: 18px;
+    padding: 30px;
+    margin-top: 25px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.currency-card h2 {
+    text-align: center;
+}
+
+.currency-card p {
+    text-align: center;
+    color: #96948D;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.currency-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #E9E2D8;
+    border-radius: 10px;
+    font-size: 18px;
+    margin: 10px 0 18px;
+    background: #FAF8F4;
+}
+
+.currency-select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E9E2D8;
+    border-radius: 10px;
+    background: #FAF8F4;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.convert-button {
+    width: 100%;
+    padding: 15px;
+    background: #526D75;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.convert-button:hover {
+    background: #405961;
+}
+
+.result {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background: #F7F3ED;
+    border-radius: 12px;
+}
+
+.result h3 {
+    font-size: 28px;
+    color: #526D75;
+    margin: 10px 0;
+    font-family: Arial, sans-serif;
+}
+
+.result small {
+    color: #96948D;
+    font-family: Arial, sans-serif;
+}
+
+/* Elegant design upgrade */
+
+body {
+    background: linear-gradient(135deg, #F7F3ED, #EEF2F0);
+}
+
+.container {
+    max-width: 900px;
+}
+
+.heart {
+    color: #B58D83;
+    font-size: 30px;
+}
+
+h1 {
+    letter-spacing: 1px;
+}
+
+.clock-card,
+.currency-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clock-card:hover,
+.currency-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(65, 82, 83, 0.08);
+}
+
+.flag {
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flag img {
+    width: 48px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* Personal message */
+
+.message-card {
+    margin-top: 25px;
+    padding: 35px 25px;
+    background: #E9EDE9;
+    border: 1px solid #DCE4DE;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.message-card .message-heart {
+    font-size: 28px;
+    color: #B58D83;
+    margin-bottom: 12px;
+}
+
+.message-card h2 {
+    margin-bottom: 15px;
+}
+
+.message-card p {
+    color: #687876;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.message-card .signature {
+    margin-top: 18px;
+    color: #526D75;
+    font-style: italic;
+}
+
+/* Footer upgrade */
+
+.footer {
+    padding: 15px;
+    margin-top: 30px;
+    line-height: 2;
+}
+
+.wedding-card {
+    margin-top: 25px;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #F1E9E1, #E8EFEC);
+    border: 1px solid #E4DDD3;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.wedding-card h2 {
+    margin: 12px 0;
+}
+
+.wedding-date {
+    color: #8B8981;
+    font-family: Arial, sans-serif;
+    margin: 12px 0 22px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.countdown-item {
+    background: rgba(255,255,255,0.75);
+    padding: 15px 5px;
+    border-radius: 12px;
+}
+
+.countdown-item strong {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    color: #526D75;
+}
+
+.countdown-item span {
+    font-size: 11px;
+    color: #96948D;
+}
+
+@media (max-width: 400px) {
+    .countdown-item strong {
+        font-size: 20px;
+    }
+}
+
+/* Best Time to Call Minny */
+
+.call-card {
+    margin-top: 25px;
+    padding: 30px 22px;
+    background: #FFFFFF;
+    border: 1px solid #E9E2D8;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.call-card h2 {
+    margin-bottom: 10px;
+}
+
+.call-description {
+    color: #96948D;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.call-status {
+    padding: 18px;
+    border-radius: 12px;
+    background: #E9EDE9;
+    margin-bottom: 18px;
+}
+
+.call-status strong {
+    display: block;
+    color: #526D75;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.call-status p {
+    color: #687876;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.call-times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.call-time-box {
+    padding: 18px 8px;
+    border: 1px solid #E9E2D8;
+    border-radius: 12px;
+    background: #FAF8F4;
+}
+
+.call-time-box span {
+    display: block;
+    font-family: Arial, sans-serif;
+    color: #96948D;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.call-time-box strong {
+    color: #526D75;
+    font-size: 17px;
+}
+
+.call-note {
+    margin-top: 18px;
+    color: #96948D;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.memories-section {
+    text-align: center;
+    padding: 45px 20px;
+    margin: 30px auto;
+}
+
+.memories-section h2 {
+    font-family: Georgia, serif;
+    color: #526D75;
+    margin-bottom: 10px;
+}
+
+.memories-subtitle {
+    color: #8B8981;
+    margin-bottom: 30px;
+}
+
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.photo-sticker {
+    width: 175px;
+    height: 190px;
+    object-fit: cover;
+    padding: 9px 9px 25px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.13);
+    transition: transform 0.3s ease;
+}
+
+.photo-sticker:hover {
+    transform: rotate(0deg) scale(1.08);
+    z-index: 2;
+}
+
+.sticker-1 { transform: rotate(-6deg); }
+.sticker-2 { transform: rotate(4deg); }
+.sticker-3 { transform: rotate(-3deg); }
+.sticker-4 { transform: rotate(5deg); }
+.sticker-5 { transform: rotate(-5deg); }
+.sticker-6 { transform: rotate(3deg); }
+.sticker-7 { transform: rotate(-2deg); }
+
+@media (max-width: 600px) {
+    .photo-sticker {
+        width: 135px;
+        height: 150px;
+    }
+
+    .photo-gallery {
+        gap: 15px;
+    }
+}
+
+.friendship-section {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 25px 20px;
+}
+
+.friendship-section h2 {
+    text-align: center;
+    color: #526D75;
+    font-family: Georgia, serif;
+    margin-bottom: 30px;
+}
+
+.memory-card {
+    background: #FBF8F3;
+    border: 1px solid #EAE2D8;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 16px rgba(0,0,0,0.04);
+    line-height: 1.8;
+}
+
+.memory-card h3 {
+    color: #526D75;
+    font-family: Georgia, serif;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.memory-card p {
+    color: #625E57;
+    font-size: 15px;
+}
+
+.memory-card .special-line {
+    color: #526D75;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .friendship-section {
+        padding: 20px 15px;
+    }
+
+    .memory-card {
+        padding: 19px;
+    }
+}
+
+.surprise-section {
+    text-align: center;
+    max-width: 700px;
+    margin: 45px auto;
+    padding: 35px 20px;
+}
+
+.surprise-section h2 {
+    color: #526D75;
+    font-family: Georgia, serif;
+}
+
+.surprise-subtitle {
+    color: #8B8981;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.love-letter {
+    max-width: 550px;
+    margin: auto;
+}
+
+.love-letter summary {
+    list-style: none;
+    cursor: pointer;
+    background: #F3EEE7;
+    border: 1px solid #E6DCD0;
+    border-radius: 16px;
+    padding: 25px 15px;
+    color: #526D75;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s ease;
+}
+
+.love-letter summary::-webkit-details-marker {
+    display: none;
+}
+
+.love-letter summary:hover {
+    transform: translateY(-4px);
+}
+
+.envelope-icon {
+    font-size: 42px;
+}
+
+.envelope-hint {
+    font-size: 22px;
+}
+
+.letter-content {
+    background: #FBF8F3;
+    border: 1px solid #EAE2D8;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 18px;
+    text-align: left;
+    line-height: 1.8;
+    color: #625E57;
+    animation: letterReveal 0.5s ease;
+}
+
+.letter-content h3 {
+    color: #526D75;
+    font-family: Georgia, serif;
+}
+
+.letter-ending {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.letter-signature {
+    text-align: right;
+    color: #526D75;
+    font-style: italic;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.music-section {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.music-section h2 {
+    color: #526D75;
+    font-family: Georgia, serif;
+}
+
+.music-subtitle {
+    color: #8B8981;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.music-card {
+    background: #F3EEE7;
+    border: 1px solid #E6DCD0;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+}
+
+.music-heart {
+    font-size: 35px;
+    color: #526D75;
+}
+
+.music-card h3 {
+    font-family: Georgia, serif;
+    color: #526D75;
+    margin-bottom: 5px;
+}
+
+.music-artist {
+    color: #8B8981;
+    font-size: 14px;
+}
+
+.music-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.music-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.music-dedication {
+    color: #526D75;
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    .music-card {
+        padding: 18px;
+    }
+}
+
+.welcome-section {
+    text-align: center;
+    padding: 65px 20px 45px;
+    max-width: 850px;
+    margin: 0 auto;
+    animation: welcomeFade 1.2s ease;
+}
+
+.welcome-heart {
+    color: #B88D91;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.welcome-small {
+    color: #8B8981;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.welcome-section h1 {
+    font-family: Georgia, serif;
+    color: #526D75;
+    font-size: clamp(38px, 7vw, 58px);
+    margin: 18px 0;
+}
+
+.welcome-message {
+    color: #77736C;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.welcome-signature {
+    color: #526D75;
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 22px;
+}
+
+.welcome-divider {
+    color: #B88D91;
+    margin-top: 30px;
+}
+
+@keyframes welcomeFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -40px;
+    color: #C9A5A5;
+    opacity: 0.35;
+    animation: floatHeart 13s linear infinite;
+    font-size: 20px;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 3s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 55%;
+    animation-delay: 6s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 75%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 90%;
+    animation-delay: 8s;
+}
+
+@keyframes floatHeart {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.35;
+    }
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.closing-section {
+    max-width: 700px;
+    margin: 50px auto 30px;
+    padding: 45px 25px;
+    text-align: center;
+    background: #F3EEE7;
+    border-radius: 22px;
+}
+
+.closing-heart {
+    color: #B88D91;
+    font-size: 38px;
+}
+
+.closing-section h2 {
+    color: #526D75;
+    font-family: Georgia, serif;
+    line-height: 1.5;
+}
+
+.closing-section p {
+    color: #77736C;
+    line-height: 1.9;
+}
+
+.closing-section h3 {
+    color: #526D75;
+    font-family: Georgia, serif;
+    margin-top: 25px;
+}
+
+.closing-section .closing-signature {
+    color: #526D75;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- Welcome Screen -->
+
+<!-- Floating Hearts -->
+
+<div class="floating-hearts" aria-hidden="true">
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+</div>
+
+<section class="welcome-section">
+    <div class="welcome-heart">♡</div>
+
+    <p class="welcome-small">A LITTLE WORLD MADE JUST FOR YOU</p>
+
+    <h1>Hey, Minny! ♡</h1>
+
+    <p class="welcome-message">
+        Two countries, one beautiful connection.
+        <br>
+        And a friendship that distance can never change.
+    </p>
+
+    <p class="welcome-signature">
+        With love, Akki ♡
+    </p>
+
+    <div class="welcome-divider">✧ ───── ♡ ───── ✧</div>
+</section>
+
+    <div class="container">
+
+        <div class="heart"></div>
+
+        <h1>♡ Minny's Little World ♡</h1>
+
+<p class="subtitle">
+    India × Finland · Two countries, 
+    <br>
+    one beautiful connection.
+</p>
+
+        <div class="clocks">
+
+            <!-- India Clock -->
+            <div class="clock-card">
+                <div class="flag">
+    <img src="https://flagcdn.com/w80/in.png" alt="India flag">
+</div>
+                <h2>India</h2>
+                <div class="time" id="india-time">Loading...</div>
+                <div class="date" id="india-date"></div>
+            </div>
+
+            <!-- Finland Clock -->
+            <div class="clock-card">
+                <div class="flag">
+    <img src="https://flagcdn.com/w80/fi.png" alt="Finland flag">
+</div>
+                <h2>Finland</h2>
+                <div class="time" id="finland-time">Loading...</div>
+                <div class="date" id="finland-date"></div>
+            </div>
+
+        </div>
+
+
+<!-- Currency Converter -->
+
+<div class="currency-card">
+
+    <h2>Currency Converter</h2>
+
+    <p>Convert between Indian Rupees and Euros ♡</p>
+
+    <label for="amount">Enter amount</label>
+
+    <input
+        type="number"
+        id="amount"
+        class="currency-input"
+        value="1000"
+        min="0"
+        placeholder="Enter amount"
+    >
+
+    <label for="conversion-type">Convert currency</label>
+
+    <select id="conversion-type" class="currency-select">
+        <option value="INR-EUR">🇮🇳 INR → 🇫🇮 EUR</option>
+        <option value="EUR-INR">🇫🇮 EUR → 🇮🇳 INR</option>
+    </select>
+
+    <button class="convert-button" onclick="convertCurrency()">
+        Convert ♡
+    </button>
+
+    <div class="result">
+        <small>Your converted amount</small>
+        <h3 id="converted-amount">€0.00</h3>
+        <small id="exchange-rate">Fetching exchange rate...</small>
+    </div>
+
+</div>
+
+<!-- Wedding Countdown -->
+
+<div class="wedding-card">
+
+    <div class="message-heart">♡</div>
+
+    <h2>A Day to Remember</h2>
+
+    <p>Minny's Big Day ✨</p>
+
+    <div class="wedding-date">
+        25 February 2027
+    </div>
+
+    <div class="countdown">
+
+        <div class="countdown-item">
+            <strong id="days">00</strong>
+            <span>Days</span>
+        </div>
+
+        <div class="countdown-item">
+            <strong id="hours">00</strong>
+            <span>Hours</span>
+        </div>
+
+        <div class="countdown-item">
+            <strong id="minutes">00</strong>
+            <span>Minutes</span>
+        </div>
+
+        <div class="countdown-item">
+            <strong id="seconds">00</strong>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+    <p class="signature" style="margin-top:20px;">
+        A lifetime of love and happiness. ♡
+    </p>
+
+</div>
+
+<!-- Friendship Memories -->
+
+<section class="memories-section">
+    <h2>Little Memories, Forever Us ♡</h2>
+    <p class="memories-subtitle">
+        Seven little pieces of our beautiful story.
+    </p>
+
+    <div class="photo-gallery">
+        <img src="images/photo1.jpeg" alt="Our memory 1" class="photo-sticker sticker-1">
+        <img src="images/photo2.jpeg" alt="Our memory 2" class="photo-sticker sticker-2">
+        <img src="images/photo3.jpeg" alt="Our memory 3" class="photo-sticker sticker-3">
+        <img src="images/photo4.jpeg" alt="Our memory 4" class="photo-sticker sticker-4">
+        <img src="images/photo5.jpeg" alt="Our memory 5" class="photo-sticker sticker-5">
+        <img src="images/photo6.jpeg" alt="Our memory 6" class="photo-sticker sticker-6">
+        <img src="images/photo7.jpeg" alt="Our memory 7" class="photo-sticker sticker-7">
+    </div>
+</section>
+
+<!-- Our Friendship Memories -->
+
+<section class="friendship-section">
+
+    <h2>A few things about us, Minny ♡</h2>
+
+    <div class="memory-card">
+        <h3>01. The girl I thought was Rude 😂</h3>
+
+        <p>
+            Remember when we first started chatting on WhatsApp?
+            I honestly thought you were some rude, posh girl just
+            by looking at your profile picture. 😂 That's why I
+            used to give you those dry replies.
+        </p>
+
+        <p>
+            And then we met in Mysore, and I realised how terribly
+            wrong I was. You were nothing like what I imagined.
+            You were so kind, caring and beautiful. I never knew
+            that the girl I had judged so quickly would become
+            one of the most important people in my life.
+        </p>
+    </div>
+
+    <div class="memory-card">
+        <h3>02. That one day in Mysore 💚</h3>
+
+        <p>
+            I don't think I'll ever forget that day. We were both
+            freshers, completely clueless about the campus, and
+            you were trying to find your way out because you
+            wanted to meet your Dad.
+        </p>
+
+        <p>
+            You looked so confused, and I told you,
+            "I'll come with you."
+        </p>
+
+        <p><strong>And I held your hand.</strong></p>
+
+        <p>
+            Funny how something so simple became such a special
+            memory for me. That was the first time I held your
+            hand, and look at us now. From that day to today,
+            we somehow became inseparable. Who knew one little
+            walk in the rain would give me my forever best friend? ♡
+        </p>
+    </div>
+
+    <div class="memory-card">
+        <h3>03. From random colleagues to my family</h3>
+
+        <p>
+            From movies to K-dramas, endless gossip, random
+            conversations and talking about literally everything
+            and nothing... we've done it all.
+        </p>
+
+        <p>
+            I don't know when exactly we became best friends,
+            but somewhere along the way you stopped being just
+            a friend and became family.
+        </p>
+
+        <p>
+            And honestly, every time we meet, no matter what
+            we do, it becomes a memory I want to keep.
+            That's just how it is with you.
+        </p>
+    </div>
+
+    <div class="memory-card">
+        <h3>04. Our fictional identities 😂</h3>
+
+        <p>
+            I love how we can never watch a female friendship
+            on screen without immediately deciding which
+            characters we are.
+        </p>
+
+        <p class="special-line">
+            Every movie and series has that one girl who makes
+            life a little easier, a little warmer and a lot
+            more beautiful.
+        </p>
+
+        <p class="special-line">
+            You are that girl in my story. ♡
+        </p>
+
+        <p>
+            Siri-Lalli, Hannah-Allie,<br>
+            Eleven-Max, Susannah-Laurel, Belly-Taylor,
+            Blair-Serena, Jill-Isabel.
+        </p>
+
+        <p>
+            Different shows, different characters, same two
+            idiots finding themselves in every friendship story. 😂
+        </p>
+
+        <p>
+            And no matter how many names we give ourselves,
+            you'll always be my little one.
+        </p>
+    </div>
+
+</section>
+
+<!-- Our Special Song -->
+
+<section class="music-section">
+
+    <h2>A Song I Want to Dedicate to You ♡</h2>
+
+<p class="music-subtitle">
+    For my little one, with lots of love.
+</p>
+
+    <div class="music-card">
+
+        <div class="music-heart">♫</div>
+
+        <h3>Highs & Lows</h3>
+
+        <p class="music-artist">Prinz & Gabriela Bee</p>
+
+        
+<div class="music-player">
+    <iframe
+        src="https://www.youtube-nocookie.com/embed/Es7hLsV0QkU"
+        title="A song dedicated to Minny by Akki"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
+
+
+        <p class="music-dedication">
+    Every time you listen to this, remember that no matter
+    where we are or what life brings, I'll always be there
+    for you — through all your highs and lows. ♡
+</p>
+
+    </div>
+
+</section>
+
+<!-- A Little Surprise for Minny -->
+
+<section class="surprise-section">
+
+    <h2>Open whenever you miss me, Minny ♡</h2>
+
+    <p class="surprise-subtitle">
+        I have a little something for you...
+    </p>
+
+    <details class="love-letter">
+
+        <summary>
+            <span class="envelope-icon">💌</span>
+            <span>Open your little letter</span>
+            <span class="envelope-hint">♡</span>
+        </summary>
+
+        <div class="letter-content">
+
+            <h3>Hey, my little one! ♡</h3>
+
+            <p>
+                Missing me already? 😂
+            </p>
+
+            <p>
+                I know you're starting a whole new chapter,
+                meeting new people, exploring new places and
+                creating a beautiful life there.
+                And I genuinely can't wait to hear every little
+                detail about it.
+            </p>
+
+            <p>
+                But whenever you miss home, or have one of those
+                days when everything feels a little too much,
+                remember that you have your Akki here.
+            </p>
+
+            <p>
+                You can randomly text me, call me, gossip with me,
+                complain about life, talk about movies or just
+                exist without having anything interesting to say.
+                You never need a reason to reach out to me.
+            </p>
+
+            <p>
+                And please don't ever feel that you're disturbing
+                me or adding to my problems. You're my person
+                .Your happiness matters to me, and so do
+                your difficult days.
+            </p>
+
+            <p>
+                I wish I could be there for every little moment,
+                but until then, consider this your virtual hug.
+            </p>
+
+            <h3 class="letter-ending">
+                Love you always, my little one. ♡
+            </h3>
+
+            <p class="letter-signature">
+                Your Akki ♡
+            </p>
+
+        </div>
+
+    </details>
+
+</section>
+
+<!-- Personal Wedding Message -->
+
+<div class="message-card">
+
+    <div class="message-heart">♡</div>
+
+    <h2>A Little Note For You, My Little One ♡</h2>
+
+    <p>
+        New beginnings, new adventures, a new home, and a beautiful life waiting for you.
+        <br><br>
+
+        As you step into this new chapter, I hope life gives you all the happiness, love, warmth and little moments of magic that your heart deserves. May Finland become a place where you build beautiful dreams, make countless memories.
+        <br><br>
+
+        I know life is taking you miles away, but I hope you never feel alone. No matter where you go, no matter how far the distance, a little piece of me will always be right there with you. You will always have someone here cheering for you, listening to you, laughing with you, and loving you through every chapter of your life.
+        <br><br>
+
+        Different places,But same sky. ♡
+        <br>
+        Different journeys, but a bond that distance can never change.
+        <br><br>
+
+        Here's to your happily ever after, my girl. You deserve every bit of the beautiful life that awaits you.
+    </p>
+
+    <p class="signature">
+        With lots of love,
+        <br>
+        <strong>Always and Forever ♡</strong>
+    </p>
+
+    <p style="
+        margin-top: 25px;
+        font-style: italic;
+        color: #8B8981;
+        font-size: 13px;
+    ">
+        Made with love by Akki.
+    </p>
+
+</div>
+
+    <script>
+
+        function updateClocks() {
+
+            const now = new Date();
+
+            // India time
+            const indiaTime = new Intl.DateTimeFormat("en-IN", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            const indiaDate = new Intl.DateTimeFormat("en-IN", {
+                timeZone: "Asia/Kolkata",
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            // Finland time
+            const finlandTime = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Europe/Helsinki",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            const finlandDate = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Europe/Helsinki",
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            document.getElementById("india-time").textContent =
+                indiaTime.format(now);
+
+            document.getElementById("india-date").textContent =
+                indiaDate.format(now);
+
+            document.getElementById("finland-time").textContent =
+                finlandTime.format(now);
+
+            document.getElementById("finland-date").textContent =
+                finlandDate.format(now);
+        }
+
+        // Update clocks every second
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+// Currency Converter
+
+async function convertCurrency() {
+
+    const amount = Number(document.getElementById("amount").value);
+    const type = document.getElementById("conversion-type").value;
+
+    const result = document.getElementById("converted-amount");
+    const rateText = document.getElementById("exchange-rate");
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        result.textContent = "Enter a valid amount";
+        rateText.textContent = "";
+        return;
+    }
+
+    const [from, to] = type.split("-");
+
+    result.textContent = "Converting...";
+    rateText.textContent = "Getting latest reference rate...";
+
+    try {
+
+        const response = await fetch(
+            `https://api.frankfurter.dev/v2/rate/${from}/${to}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Exchange rate unavailable");
+        }
+
+        const data = await response.json();
+
+        const convertedAmount = amount * data.rate;
+
+        const formattedAmount = new Intl.NumberFormat("en", {
+            style: "currency",
+            currency: to
+        }).format(convertedAmount);
+
+        result.textContent = formattedAmount;
+
+        rateText.textContent =
+            `1 ${from} = ${data.rate.toFixed(6)} ${to} | Rate date: ${data.date}`;
+
+    } catch (error) {
+
+        result.textContent = "Unable to convert";
+        rateText.textContent =
+            "Please check your internet connection and try again.";
+
+        console.error(error);
+
+    }
+}
+
+// Show an initial conversion
+convertCurrency();
+
+// Minny's Wedding Countdown
+// Wedding day begins at midnight Indian time.
+
+function updateWeddingCountdown() {
+
+    const weddingDate = new Date(
+        "2027-02-25T00:00:00+05:30"
+    );
+
+    const now = new Date();
+
+    let difference = weddingDate - now;
+
+    if (difference <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateWeddingCountdown();
+setInterval(updateWeddingCountdown, 1000);
+
+    </script>
+
+<!-- A Final Little Note -->
+
+<section class="closing-section">
+
+    <div class="closing-heart">♡</div>
+
+    <h2>Until we meet again, my little one...</h2>
+
+    <p>
+        Take care of yourself, make beautiful memories,
+        chase your dreams and don't forget to enjoy
+        every little moment.
+    </p>
+
+    <p>
+        I'll be right here, cheering for you from India.
+    </p>
+
+
+    <p class="closing-signature">
+        Always your Akki ♡
+    </p>
+
+</section>
+
+</body>
+</html>
